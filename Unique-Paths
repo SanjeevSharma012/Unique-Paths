@@ -1,0 +1,12 @@
+class Solution {
+    public int paths(int cr, int cc , int lr ,int lc) {
+        if(cr > lr || cc > lc) return 0 ;
+        if(cr == lr && cc == lc) return 1;
+        int top =  paths(cr ,cc + 1,lr,lc);
+        int bottom =  paths(cr + 1,cc,lr,lc);
+        return top + bottom ;
+    }
+    public int uniquePaths(int m, int n) {
+        return paths(0 ,0 ,m -1 , n - 1);
+    }
+}
